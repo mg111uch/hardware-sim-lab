@@ -1,0 +1,151 @@
+NETLIST 1
+MODULE vse_sram_bank
+COMPONENT in_ce BUF
+COMPONENT in_we BUF
+COMPONENT in_addr_0 BUF
+COMPONENT in_addr_1 BUF
+COMPONENT in_addr_2 BUF
+COMPONENT in_addr_3 BUF
+COMPONENT in_addr_4 BUF
+COMPONENT in_addr_5 BUF
+COMPONENT in_addr_6 BUF
+COMPONENT in_addr_7 BUF
+COMPONENT in_din_0 BUF
+COMPONENT in_din_1 BUF
+COMPONENT in_din_2 BUF
+COMPONENT in_din_3 BUF
+COMPONENT in_din_4 BUF
+COMPONENT in_din_5 BUF
+COMPONENT in_din_6 BUF
+COMPONENT in_din_7 BUF
+COMPONENT in_din_8 BUF
+COMPONENT in_din_9 BUF
+COMPONENT in_din_10 BUF
+COMPONENT in_din_11 BUF
+COMPONENT in_din_12 BUF
+COMPONENT in_din_13 BUF
+COMPONENT in_din_14 BUF
+COMPONENT in_din_15 BUF
+COMPONENT in_din_16 BUF
+COMPONENT in_din_17 BUF
+COMPONENT in_din_18 BUF
+COMPONENT in_din_19 BUF
+COMPONENT in_din_20 BUF
+COMPONENT in_din_21 BUF
+COMPONENT in_din_22 BUF
+COMPONENT in_din_23 BUF
+COMPONENT in_din_24 BUF
+COMPONENT in_din_25 BUF
+COMPONENT in_din_26 BUF
+COMPONENT in_din_27 BUF
+COMPONENT in_din_28 BUF
+COMPONENT in_din_29 BUF
+COMPONENT in_din_30 BUF
+COMPONENT in_din_31 BUF
+COMPONENT u_sram BRAM 8 32
+COMPONENT out_dout_0 BUF
+COMPONENT out_dout_1 BUF
+COMPONENT out_dout_2 BUF
+COMPONENT out_dout_3 BUF
+COMPONENT out_dout_4 BUF
+COMPONENT out_dout_5 BUF
+COMPONENT out_dout_6 BUF
+COMPONENT out_dout_7 BUF
+COMPONENT out_dout_8 BUF
+COMPONENT out_dout_9 BUF
+COMPONENT out_dout_10 BUF
+COMPONENT out_dout_11 BUF
+COMPONENT out_dout_12 BUF
+COMPONENT out_dout_13 BUF
+COMPONENT out_dout_14 BUF
+COMPONENT out_dout_15 BUF
+COMPONENT out_dout_16 BUF
+COMPONENT out_dout_17 BUF
+COMPONENT out_dout_18 BUF
+COMPONENT out_dout_19 BUF
+COMPONENT out_dout_20 BUF
+COMPONENT out_dout_21 BUF
+COMPONENT out_dout_22 BUF
+COMPONENT out_dout_23 BUF
+COMPONENT out_dout_24 BUF
+COMPONENT out_dout_25 BUF
+COMPONENT out_dout_26 BUF
+COMPONENT out_dout_27 BUF
+COMPONENT out_dout_28 BUF
+COMPONENT out_dout_29 BUF
+COMPONENT out_dout_30 BUF
+COMPONENT out_dout_31 BUF
+WIRE in_addr_0 0 u_sram 0
+WIRE in_addr_1 0 u_sram 1
+WIRE in_addr_2 0 u_sram 2
+WIRE in_addr_3 0 u_sram 3
+WIRE in_addr_4 0 u_sram 4
+WIRE in_addr_5 0 u_sram 5
+WIRE in_addr_6 0 u_sram 6
+WIRE in_addr_7 0 u_sram 7
+WIRE in_din_0 0 u_sram 8
+WIRE in_din_1 0 u_sram 9
+WIRE in_din_2 0 u_sram 10
+WIRE in_din_3 0 u_sram 11
+WIRE in_din_4 0 u_sram 12
+WIRE in_din_5 0 u_sram 13
+WIRE in_din_6 0 u_sram 14
+WIRE in_din_7 0 u_sram 15
+WIRE in_din_8 0 u_sram 16
+WIRE in_din_9 0 u_sram 17
+WIRE in_din_10 0 u_sram 18
+WIRE in_din_11 0 u_sram 19
+WIRE in_din_12 0 u_sram 20
+WIRE in_din_13 0 u_sram 21
+WIRE in_din_14 0 u_sram 22
+WIRE in_din_15 0 u_sram 23
+WIRE in_din_16 0 u_sram 24
+WIRE in_din_17 0 u_sram 25
+WIRE in_din_18 0 u_sram 26
+WIRE in_din_19 0 u_sram 27
+WIRE in_din_20 0 u_sram 28
+WIRE in_din_21 0 u_sram 29
+WIRE in_din_22 0 u_sram 30
+WIRE in_din_23 0 u_sram 31
+WIRE in_din_24 0 u_sram 32
+WIRE in_din_25 0 u_sram 33
+WIRE in_din_26 0 u_sram 34
+WIRE in_din_27 0 u_sram 35
+WIRE in_din_28 0 u_sram 36
+WIRE in_din_29 0 u_sram 37
+WIRE in_din_30 0 u_sram 38
+WIRE in_din_31 0 u_sram 39
+WIRE in_we 0 u_sram 40
+WIRE in_ce 0 u_sram 41
+WIRE u_sram 0 out_dout_0 0
+WIRE u_sram 1 out_dout_1 0
+WIRE u_sram 2 out_dout_2 0
+WIRE u_sram 3 out_dout_3 0
+WIRE u_sram 4 out_dout_4 0
+WIRE u_sram 5 out_dout_5 0
+WIRE u_sram 6 out_dout_6 0
+WIRE u_sram 7 out_dout_7 0
+WIRE u_sram 8 out_dout_8 0
+WIRE u_sram 9 out_dout_9 0
+WIRE u_sram 10 out_dout_10 0
+WIRE u_sram 11 out_dout_11 0
+WIRE u_sram 12 out_dout_12 0
+WIRE u_sram 13 out_dout_13 0
+WIRE u_sram 14 out_dout_14 0
+WIRE u_sram 15 out_dout_15 0
+WIRE u_sram 16 out_dout_16 0
+WIRE u_sram 17 out_dout_17 0
+WIRE u_sram 18 out_dout_18 0
+WIRE u_sram 19 out_dout_19 0
+WIRE u_sram 20 out_dout_20 0
+WIRE u_sram 21 out_dout_21 0
+WIRE u_sram 22 out_dout_22 0
+WIRE u_sram 23 out_dout_23 0
+WIRE u_sram 24 out_dout_24 0
+WIRE u_sram 25 out_dout_25 0
+WIRE u_sram 26 out_dout_26 0
+WIRE u_sram 27 out_dout_27 0
+WIRE u_sram 28 out_dout_28 0
+WIRE u_sram 29 out_dout_29 0
+WIRE u_sram 30 out_dout_30 0
+WIRE u_sram 31 out_dout_31 0

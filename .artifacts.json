@@ -1,0 +1,150 @@
+{
+  "nodes": [
+    {
+      "cmd": "python3 scripts/gen_derived.py",
+      "inputs": [
+        "basics-OS/disk.img",
+        "scripts/gen_derived.py"
+      ],
+      "outputs": [
+        "cpu/os_disk_bytes.h",
+        "web/os_disk.js",
+        "tests/golden/disk_words.txt"
+      ]
+    },
+    {
+      "cmd": "make build/xpu_bench && ./build/xpu_bench && python3 rtl/sim_npu4.py",
+      "inputs": [
+        "experiments/xpu_bench.c",
+        "benchmarks/matmul4x4.h",
+        "rtl/sim_npu4.py",
+        "npu/npu4.c",
+        "gpu/gpu4.c"
+      ],
+      "outputs": [
+        "benchmarks/results/cpu16_sw.json",
+        "benchmarks/results/cpu16_sw_batch8.json",
+        "benchmarks/results/cpu16_sw_batch64.json",
+        "benchmarks/results/npu4.json",
+        "benchmarks/results/npu4_batch8.json",
+        "benchmarks/results/npu4_batch64.json",
+        "benchmarks/results/gpu4.json",
+        "benchmarks/results/gpu4_batch8.json",
+        "benchmarks/results/gpu4_batch64.json",
+        "benchmarks/results/gpu4_tiled8.json",
+        "benchmarks/results/gpu4_tiled16.json",
+        "benchmarks/results/gpu8_tiled8.json",
+        "benchmarks/results/gpu8_tiled16.json",
+        "benchmarks/results/gpu4_vecadd16.json",
+        "benchmarks/results/npu4_rtl.json"
+      ]
+    },
+    {
+      "cmd": "python3 benchmarks/vse_xpu_compare.py",
+      "inputs": [
+        "benchmarks/vse_xpu_compare.py",
+        "benchmarks/results/cpu16_sw.json",
+        "benchmarks/results/cpu16_sw_batch8.json",
+        "benchmarks/results/cpu16_sw_batch64.json",
+        "benchmarks/results/npu4.json",
+        "benchmarks/results/npu4_batch8.json",
+        "benchmarks/results/npu4_batch64.json",
+        "benchmarks/results/npu4_rtl.json",
+        "benchmarks/results/gpu4.json",
+        "benchmarks/results/gpu4_batch8.json",
+        "benchmarks/results/gpu4_batch64.json",
+        "benchmarks/results/gpu4_tiled8.json",
+        "benchmarks/results/gpu4_tiled16.json",
+        "benchmarks/results/gpu8_tiled8.json",
+        "benchmarks/results/gpu8_tiled16.json",
+        "benchmarks/results/gpu4_vecadd16.json",
+        "virtual_silicon/vse/silicon/power.py",
+        "virtual_silicon/vse/silicon/area.py",
+        "virtual_silicon/vse/silicon/process.py",
+        "benchmarks/results/tsu_boltzmann8.json",
+        "benchmarks/results/tsu_matmul4x4_stochastic.json"
+      ],
+      "outputs": [
+        "benchmarks/results/vse_xpu_compare.json"
+      ]
+    },
+    {
+      "cmd": "python3 fpga/vse_crosscheck.py",
+      "inputs": [
+        "fpga/vse_crosscheck.py",
+        "fpga/vse_netlist.py",
+        "fpga/netlist_ir.py",
+        "fpga/fpga_prims.c",
+        "experiments/fpga_netlist_sim.c",
+        "virtual_silicon/vse/fpga/spec.py",
+        "virtual_silicon/vse/fpga/sim.py",
+        "virtual_silicon/vse/fpga/validate.py"
+      ],
+      "outputs": [
+        "build/netlist/crosscheck.json",
+        "build/netlist/vse_sram_bank.net",
+        "build/netlist/vse_router.net",
+        "build/netlist/vse_pe.net",
+        "build/netlist/vse_soc_top.net"
+      ]
+    },
+    {
+      "cmd": "python3 fpga/export_web_netlists.py",
+      "inputs": [
+        "fpga/export_web_netlists.py",
+        "fpga/vse_netlist.py",
+        "fpga/netlist_ir.py",
+        "virtual_silicon/vse/fpga/spec.py"
+      ],
+      "outputs": [
+        "web/netlists/vse_router.net",
+        "web/netlists/vse_sram_bank.net"
+      ]
+    },
+    {
+      "cmd": "python3 fpga/vse_calibration.py",
+      "inputs": [
+        "fpga/vse_calibration.py",
+        "build/netlist/crosscheck.json",
+        "virtual_silicon/vse/silicon/process.py"
+      ],
+      "outputs": [
+        "build/netlist/vse_calibration.json",
+        "docs/hardware_lab/VSE_CALIBRATION_REPORT.md"
+      ]
+    },
+    {
+      "cmd": "make wasm && make sync-pie",
+      "inputs": [
+        "cpu/os_disk_bytes.h",
+        "web/index.html",
+        "web/main.js",
+        "web/netlist.js",
+        "web/editor.js",
+        "web/api.js",
+        "web/model.js",
+        "web/dashboard.js",
+        "web/terminal.js",
+        "web/memoryview.js",
+        "web/os_disk.js",
+        "web/style.css",
+        "web/ohl.js",
+        "web/netlists/vse_router.net",
+        "web/netlists/vse_sram_bank.net",
+        "web/tsu_panel.js",
+        "web/fpga_panel.js"
+      ],
+      "outputs": [
+        "web/ohl.wasm",
+        "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/frontend/ohl/ohl.wasm",
+        "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/frontend/ohl/netlist.js",
+        "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/frontend/ohl/netlists/vse_router.net",
+        "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/frontend/ohl/netlists/vse_sram_bank.net"
+      ]
+    }
+  ],
+  "verify": [
+    "make check",
+    "./tests/os_golden.sh"
+  ]
+}

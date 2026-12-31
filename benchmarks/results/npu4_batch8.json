@@ -1,0 +1,1 @@
+{"xpu":"npu4","workload":"matmul4x4_batch8","ok":true,"simulated_cycles":136,"load_cycles":64,"exec_cycles":8,"compute_cycles":32,"read_cycles":32,"macs":512,"mem_accesses":96,"memory_bytes":192,"macs_per_cycle":3.765,"estimated_energy_pj":519.7,"energy_pj_per_mac":1.015,"wall_ms":0.006,"note":"4-PE INT4 array, per-cycle C sim; 8 independent 4x4 tiles (512 MACs)"}

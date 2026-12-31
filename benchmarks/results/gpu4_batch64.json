@@ -1,0 +1,1 @@
+{"xpu":"gpu4","workload":"matmul4x4_batch64","ok":true,"simulated_cycles":1088,"load_cycles":512,"exec_cycles":64,"compute_cycles":256,"read_cycles":256,"macs":4096,"mem_accesses":768,"memory_bytes":1536,"macs_per_cycle":3.765,"estimated_energy_pj":4157.4,"energy_pj_per_mac":1.015,"wall_ms":0.047,"note":"4-lane INT4 SIMT, per-cycle C sim; 64 independent 4x4 tiles (4096 MACs)"}

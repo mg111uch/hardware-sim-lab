@@ -1,0 +1,177 @@
+NETLIST 1
+MODULE vse_router
+COMPONENT in_rst_n BUF
+COMPONENT in_send_en BUF
+COMPONENT in_src_0 BUF
+COMPONENT in_src_1 BUF
+COMPONENT in_dst_0 BUF
+COMPONENT in_dst_1 BUF
+COMPONENT __const0 BUF
+COMPONENT tgt_bit2 LUT4 23130
+COMPONENT tgt_bit3 LUT4 8580
+COMPONENT cnt_0 FDCE
+COMPONENT cnt_1 FDCE
+COMPONENT cnt_2 FDCE
+COMPONENT cnt_3 FDCE
+COMPONENT cnt_zero LUT4 1
+COMPONENT cnt_busy LUT4 1
+COMPONENT __const1 BUF
+COMPONENT dec_diff0 LUT4 6
+COMPONENT dec_brw0 LUT4 4
+COMPONENT dec_diff1 LUT4 6
+COMPONENT dec_brw1 LUT4 4
+COMPONENT dec_diff2 LUT4 6
+COMPONENT dec_brw2 LUT4 4
+COMPONENT dec_diff3 LUT4 6
+COMPONENT dec_brw3 LUT4 4
+COMPONENT load_en LUT4 8
+COMPONENT next_active0 LUT4 202
+COMPONENT next_cnt0 LUT4 202
+COMPONENT next_active1 LUT4 202
+COMPONENT next_cnt1 LUT4 202
+COMPONENT next_active2 LUT4 202
+COMPONENT next_cnt2 LUT4 202
+COMPONENT next_active3 LUT4 202
+COMPONENT next_cnt3 LUT4 202
+COMPONENT rst_active LUT4 1
+COMPONENT eq0 LUT4 9
+COMPONENT eq1 LUT4 9
+COMPONENT eq2 LUT4 9
+COMPONENT eq3 LUT4 9
+COMPONENT arrived_l0_0 LUT4 8
+COMPONENT arrived_l0_2 LUT4 8
+COMPONENT arrived_l1_0 LUT4 8
+COMPONENT out_busy BUF
+COMPONENT out_arrived BUF
+CONST __const0 0
+CONST __const1 1
+WIRE in_src_0 0 tgt_bit2 0
+WIRE in_src_1 0 tgt_bit2 1
+WIRE in_dst_0 0 tgt_bit2 2
+WIRE in_dst_1 0 tgt_bit2 3
+WIRE in_src_0 0 tgt_bit3 0
+WIRE in_src_1 0 tgt_bit3 1
+WIRE in_dst_0 0 tgt_bit3 2
+WIRE in_dst_1 0 tgt_bit3 3
+WIRE cnt_0 0 cnt_zero 0
+WIRE cnt_1 0 cnt_zero 1
+WIRE cnt_2 0 cnt_zero 2
+WIRE cnt_3 0 cnt_zero 3
+WIRE cnt_zero 0 cnt_busy 0
+WIRE __const0 0 cnt_busy 1
+WIRE __const0 0 cnt_busy 2
+WIRE __const0 0 cnt_busy 3
+WIRE cnt_0 0 dec_diff0 0
+WIRE __const1 0 dec_diff0 1
+WIRE __const0 0 dec_diff0 2
+WIRE __const0 0 dec_diff0 3
+WIRE cnt_0 0 dec_brw0 0
+WIRE __const1 0 dec_brw0 1
+WIRE __const0 0 dec_brw0 2
+WIRE __const0 0 dec_brw0 3
+WIRE cnt_1 0 dec_diff1 0
+WIRE dec_brw0 0 dec_diff1 1
+WIRE __const0 0 dec_diff1 2
+WIRE __const0 0 dec_diff1 3
+WIRE cnt_1 0 dec_brw1 0
+WIRE dec_brw0 0 dec_brw1 1
+WIRE __const0 0 dec_brw1 2
+WIRE __const0 0 dec_brw1 3
+WIRE cnt_2 0 dec_diff2 0
+WIRE dec_brw1 0 dec_diff2 1
+WIRE __const0 0 dec_diff2 2
+WIRE __const0 0 dec_diff2 3
+WIRE cnt_2 0 dec_brw2 0
+WIRE dec_brw1 0 dec_brw2 1
+WIRE __const0 0 dec_brw2 2
+WIRE __const0 0 dec_brw2 3
+WIRE cnt_3 0 dec_diff3 0
+WIRE dec_brw2 0 dec_diff3 1
+WIRE __const0 0 dec_diff3 2
+WIRE __const0 0 dec_diff3 3
+WIRE cnt_3 0 dec_brw3 0
+WIRE dec_brw2 0 dec_brw3 1
+WIRE __const0 0 dec_brw3 2
+WIRE __const0 0 dec_brw3 3
+WIRE in_send_en 0 load_en 0
+WIRE cnt_zero 0 load_en 1
+WIRE __const0 0 load_en 2
+WIRE __const0 0 load_en 3
+WIRE __const0 0 next_active0 0
+WIRE dec_diff0 0 next_active0 1
+WIRE cnt_busy 0 next_active0 2
+WIRE __const0 0 next_active0 3
+WIRE next_active0 0 next_cnt0 0
+WIRE __const0 0 next_cnt0 1
+WIRE load_en 0 next_cnt0 2
+WIRE __const0 0 next_cnt0 3
+WIRE __const0 0 next_active1 0
+WIRE dec_diff1 0 next_active1 1
+WIRE cnt_busy 0 next_active1 2
+WIRE __const0 0 next_active1 3
+WIRE next_active1 0 next_cnt1 0
+WIRE __const0 0 next_cnt1 1
+WIRE load_en 0 next_cnt1 2
+WIRE __const0 0 next_cnt1 3
+WIRE __const0 0 next_active2 0
+WIRE dec_diff2 0 next_active2 1
+WIRE cnt_busy 0 next_active2 2
+WIRE __const0 0 next_active2 3
+WIRE next_active2 0 next_cnt2 0
+WIRE tgt_bit2 0 next_cnt2 1
+WIRE load_en 0 next_cnt2 2
+WIRE __const0 0 next_cnt2 3
+WIRE __const0 0 next_active3 0
+WIRE dec_diff3 0 next_active3 1
+WIRE cnt_busy 0 next_active3 2
+WIRE __const0 0 next_active3 3
+WIRE next_active3 0 next_cnt3 0
+WIRE tgt_bit3 0 next_cnt3 1
+WIRE load_en 0 next_cnt3 2
+WIRE __const0 0 next_cnt3 3
+WIRE in_rst_n 0 rst_active 0
+WIRE __const0 0 rst_active 1
+WIRE __const0 0 rst_active 2
+WIRE __const0 0 rst_active 3
+WIRE next_cnt0 0 cnt_0 0
+WIRE __const1 0 cnt_0 1
+WIRE rst_active 0 cnt_0 2
+WIRE next_cnt1 0 cnt_1 0
+WIRE __const1 0 cnt_1 1
+WIRE rst_active 0 cnt_1 2
+WIRE next_cnt2 0 cnt_2 0
+WIRE __const1 0 cnt_2 1
+WIRE rst_active 0 cnt_2 2
+WIRE next_cnt3 0 cnt_3 0
+WIRE __const1 0 cnt_3 1
+WIRE rst_active 0 cnt_3 2
+WIRE cnt_0 0 eq0 0
+WIRE __const0 0 eq0 1
+WIRE __const0 0 eq0 2
+WIRE __const0 0 eq0 3
+WIRE cnt_1 0 eq1 0
+WIRE __const0 0 eq1 1
+WIRE __const0 0 eq1 2
+WIRE __const0 0 eq1 3
+WIRE cnt_2 0 eq2 0
+WIRE tgt_bit2 0 eq2 1
+WIRE __const0 0 eq2 2
+WIRE __const0 0 eq2 3
+WIRE cnt_3 0 eq3 0
+WIRE tgt_bit3 0 eq3 1
+WIRE __const0 0 eq3 2
+WIRE __const0 0 eq3 3
+WIRE eq0 0 arrived_l0_0 0
+WIRE eq1 0 arrived_l0_0 1
+WIRE __const0 0 arrived_l0_0 2
+WIRE __const0 0 arrived_l0_0 3
+WIRE eq2 0 arrived_l0_2 0
+WIRE eq3 0 arrived_l0_2 1
+WIRE __const0 0 arrived_l0_2 2
+WIRE __const0 0 arrived_l0_2 3
+WIRE arrived_l0_0 0 arrived_l1_0 0
+WIRE arrived_l0_2 0 arrived_l1_0 1
+WIRE __const0 0 arrived_l1_0 2
+WIRE __const0 0 arrived_l1_0 3
+WIRE cnt_busy 0 out_busy 0
+WIRE arrived_l1_0 0 out_arrived 0

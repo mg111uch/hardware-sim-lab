@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OHL — Open Hardware Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">OHL</span> Open Hardware Laboratory</div>
+    <div class="toolbar">
+      <button id="btn-new" title="Create an empty circuit">New</button>
+      <select id="demo-select" title="Load a built-in circuit diagram">
+        <option value="">Load circuit…</option>
+      </select>
+      <span class="sep"></span>
+      <button id="btn-step">Step 1</button>
+      <button id="btn-run">Run</button>
+      <button id="btn-reset">Reset</button>
+      <label class="speed">Speed
+        <input id="speed" type="range" min="1" max="30" value="6">
+      </label>
+      <span class="sep"></span>
+      <button id="btn-save">Save</button>
+      <button id="btn-load">Load</button>
+      <button id="btn-download">Export JSON</button>
+      <button id="btn-upload">Import JSON</button>
+      <input id="file-input" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div id="status" class="status">Loading WASM…</div>
+  </header>
+
+  <main class="workspace">
+    <aside class="palette">
+      <h3>Tools</h3>
+      <button class="tool active" data-tool="select">Select / Wire</button>
+      <button class="tool" data-tool="delete">Delete</button>
+      <h3>Components</h3>
+      <div id="palette-parts"></div>
+      <h3>Signals</h3>
+      <ul class="legend">
+        <li><span class="dot sig-1"></span> 1 (high)</li>
+        <li><span class="dot sig-0"></span> 0 (low)</li>
+        <li><span class="dot sig-X"></span> X (unknown)</li>
+        <li><span class="dot sig-Z"></span> Z (high-Z)</li>
+      </ul>
+      <p class="hint">Click an output port, then an input port, to wire. Drag components to move. Wheel to zoom, middle-drag to pan.</p>
+    </aside>
+
+    <section class="canvas-wrap">
+      <div id="hierarchy" class="hierarchy"></div>
+      <canvas id="circuit"></canvas>
+      <div id="soft-keyboard" class="soft-keyboard" hidden></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="inspector">Inspector</button>
+        <button class="tab" data-tab="wires">Wires</button>
+        <button class="tab" data-tab="memory">Memory</button>
+        <button class="tab" data-tab="fpga">FPGA</button>
+        <button class="tab" data-tab="fabric">Fabric</button>
+        <button class="tab" data-tab="tsu">TSU</button>
+        <button class="tab" data-tab="qpu">QPU</button>
+        <button class="tab" data-tab="terminal">OHL&gt;</button>
+      </div>
+      <div id="tab-inspector" class="tab-pane active">
+        <div id="inspector-top" class="inspector-top">
+          <div id="controls"></div>
+          <h4>Components <span id="comp-count"></span></h4>
+          <div id="component-list" class="list"></div>
+        </div>
+        <div id="inspector-divider" class="pane-divider" title="Drag to resize Inspector / Waveform" role="separator" aria-orientation="horizontal"></div>
+        <div id="waveform-pane" class="waveform-pane">
+          <div class="waveform-head">
+            <h4>Waveform</h4>
+            <button id="btn-clear-traces">Clear traces</button>
+          </div>
+          <p class="hint">Click any output port on the canvas to pin its signal here (up to 8 traces).</p>
+          <canvas id="waveform" width="340" height="220"></canvas>
+        </div>
+      </div>
+      <div id="tab-wires" class="tab-pane">
+        <h4>Wires <span id="wire-count"></span></h4>
+        <div id="wire-list" class="list"></div>
+      </div>
+      <div id="tab-memory" class="tab-pane">
+        <button id="btn-load-disk">Load disk.img</button>
+        <div id="mem-status" class="hint"></div>
+        <div class="mem-controls">
+          <button id="mem-ram" class="active">RAM</button>
+          <button id="mem-disk">Disk</button>
+          <button id="mem-trace">Boot trace</button>
+          <select id="mem-block"></select>
+        </div>
+        <div id="mem-view" class="mem-view"></div>
+      </div>
+      <div id="tab-fpga" class="tab-pane">
+        <h4>FPGA block — usage</h4>
+        <p class="hint">
+          Load the complete circuit (<b>CPU16 + SCREEN + NPU4 + GPU4 + FPGA + TSU</b>).
+          The <b>FPGA</b> compound block is attached to CPU16's third XPU bus
+          (out 59–78 / in 51–67) and is a programmable fabric: LUT4×4 + FDCE×4
+          + BRAM16 + REG16 + 2 pointers (write/read), 90 routing nodes.
+          Double-click <b>FPGA</b> to inspect its internal primitives.<br>
+          1. <b>Set LUT</b>: enter a 16-bit truth table in hex (e.g. 0x8888 =
+          output 1 only when a nibble's low two bits are 11).<br>
+          2. <b>Write BRAM</b>: store a 16-bit word at an address (or use
+          Load A to auto-increment the write pointer).<br>
+          3. <b>Exec</b>: apply the LUT4 table to each of the 4 nibbles of the
+          selected BRAM word — result is a 4-bit nibble in the result register.<br>
+          4. <b>Read BRAM</b> returns the raw 16-bit word. Terminal equivalents:
+          <code>fpga lut 0x8888</code>, <code>fpga write 4 3</code>,
+          <code>fpga exec 4</code>, <code>fpga read 4</code>, <code>fpga clear</code>.
+        </p>
+        <div id="fpga-controls" class="fpga-controls">
+          <label>Block <select id="fpga-target"></select></label>
+          <label>LUT4 table (hex) <input id="fpga-lut" value="0x8888"></label>
+          <button id="fpga-btn-lut">Set LUT</button>
+          <label>BRAM addr <input id="fpga-addr" value="0"></label>
+          <label>Word (hex) <input id="fpga-word" value="0x0003"></label>
+          <button id="fpga-btn-write">Write BRAM</button>
+          <button id="fpga-btn-loada">Load A</button>
+          <button id="fpga-btn-exec">Exec LUT</button>
+          <button id="fpga-btn-read">Read BRAM</button>
+          <button id="fpga-btn-clear">Clear</button>
+        </div>
+        <div id="fpga-prog-controls" class="fpga-controls">
+          <button id="fpga-btn-prog-adder">Programmable: full adder</button>
+          <button id="fpga-btn-prog-counter">Programmable: 2-bit counter</button>
+          <button id="fpga-btn-prog-reset">Programmable: reset config</button>
+        </div>
+        <div id="fpga-status" class="hint">No FPGA block in this circuit.</div>
+      </div>
+      <div id="tab-fabric" class="tab-pane">
+        <h4>Programmable FPGA fabric — usage</h4>
+        <p class="hint">
+          One reusable <b>FABRIC</b> block contains <b>8 LUT4 + 8 FDCE</b>
+          tiles with configurable node routing (inputs 0–7, LUT outputs 8–15,
+          FF outputs 16–23, const0=24, const1=25). Program it via the presets
+          below or the API — no new circuit wiring needed for each function.<br>
+          1. <b>Full adder preset</b>: tile0 parity = sum, tile1 majority =
+          carry; drive in0/in1/in2, read out0=sum out1=carry.<br>
+          2. <b>2-bit counter preset</b>: two LUT+FDCE toggle stages with
+          CE/clear routing; Step clocks both FFs; out0=Q0 out1=Q1;
+          in0=clear.<br>
+          3. <b>Reset</b> restores default pass-through (out_i = in_i).
+        </p>
+        <div id="fabric-controls" class="fpga-controls">
+          <label>Block <select id="fabric-target"></select></label>
+          <button id="fabric-btn-adder">Program full adder</button>
+          <button id="fabric-btn-counter">Program 2-bit counter</button>
+          <button id="fabric-btn-reset">Reset passthrough</button>
+        </div>
+        <div id="fabric-status" class="hint">No FABRIC block in this circuit.</div>
+      </div>
+      <div id="tab-tsu" class="tab-pane">
+        <h4>TSU p-bit sampler — usage</h4>
+        <p class="hint">
+          The <b>TSU</b> block is an 8-p-bit Ising/Boltzmann unit attached to
+          CPU16's fourth XPU bus (out 79–98 / in 68–84), alongside NPU4, GPU4 and
+          FPGA.<br>
+          1. <b>Load preset</b> programs all-to-all ferromagnetic couplings
+          J=+1 (16 coupling words) and zero biases — or use terminal
+          <code>tsu loadw &lt;word&gt;</code> / <code>tsu loada &lt;word&gt;</code>.<br>
+          2. <b>Set seed</b> makes the stochastic sequence reproducible.<br>
+          3. <b>Anneal</b> runs sweeps where beta_q4 ramps from start to end
+          (beta_q4 16 = beta 1.0); each sweep updates all 8 p-bits via
+          p(+1) = sigmoid(field·beta). State bits show s_i=+1/-1 and energy is
+          the Ising energy −Σhᵢsᵢ − ½ΣJᵢⱼsᵢsⱼ.<br>
+          4. <b>Clear</b> resets couplings, biases, state and default seed.
+        </p>
+        <div id="tsu-controls" class="fpga-controls">
+          <label>Block <select id="tsu-target"></select></label>
+          <label>Seed <input id="tsu-seed" value="0x5EED1234"></label>
+          <button id="tsu-btn-seed">Set seed</button>
+          <button id="tsu-btn-preset">Load J=+1 preset</button>
+          <label>Sweeps <input id="tsu-sweeps" value="64"></label>
+          <label>Beta start q4 <input id="tsu-beta0" value="4"></label>
+          <label>Beta end q4 <input id="tsu-beta1" value="64"></label>
+          <button id="tsu-btn-run">Anneal / sample</button>
+          <button id="tsu-btn-clear">Clear</button>
+        </div>
+        <div id="tsu-status" class="hint">No TSU block in this circuit.</div>
+      </div>
+      <div id="tab-qpu" class="tab-pane">
+        <h4>QPU quantum processor — usage</h4>
+        <p class="hint">
+          The <b>QPU</b> block is a 2-qubit state-vector processor (|00>..|11>)
+          attached to CPU16's fifth XPU bus (out 99–118 / in 85–101), alongside
+          NPU4/GPU4/FPGA/TSU. Gates: H, X, Z, RZ, CNOT; seeded measurement and
+          optional noise; probability/Bloch readouts. Presets: Bell state,
+          Deutsch–Jozsa constant/balanced, 2-qubit Grover. Powering QPU on
+          switches the other XPUs off (all five are mutually exclusive).
+        </p>
+        <div id="qpu-controls" class="fpga-controls">
+          <label>Block <select id="qpu-target"></select></label>
+          <label>Seed <input id="qpu-seed" value="305419896"></label>
+          <button id="qpu-btn-seed">Set seed</button>
+          <div class="mem-controls">
+            <button id="qpu-btn-bell">Bell</button>
+            <button id="qpu-btn-dj0">DJ f=0</button>
+            <button id="qpu-btn-dj1">DJ balanced</button>
+          </div>
+          <label>Grover marked <select id="qpu-marked">
+            <option value="0">00</option><option value="1">01</option>
+            <option value="2">10</option><option value="3">11</option>
+          </select></label>
+          <button id="qpu-btn-grover">Run Grover (2-qubit)</button>
+          <div class="mem-controls">
+            <button id="qpu-btn-h0">H0</button>
+            <button id="qpu-btn-h1">H1</button>
+            <button id="qpu-btn-x0">X0</button>
+            <button id="qpu-btn-x1">X1</button>
+            <button id="qpu-btn-z0">Z0</button>
+            <button id="qpu-btn-z1">Z1</button>
+            <button id="qpu-btn-cnot">CNOT</button>
+            <button id="qpu-btn-rz">RZ0(π/2)</button>
+          </div>
+          <button id="qpu-btn-measure">Measure</button>
+          <button id="qpu-btn-reset">Reset |00></button>
+        </div>
+        <div id="qpu-status" class="hint">No QPU block in this circuit.</div>
+      </div>
+      <div id="tab-terminal" class="tab-pane terminal-pane">
+        <div id="term-output" class="term-output"></div>
+        <form id="term-form" autocomplete="off">
+          <span class="term-prompt">OHL&gt;</span>
+          <input id="term-input" type="text" spellcheck="false" placeholder="help">
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="sb-cycles">cycles: 0</span>
+    <span id="sb-parts">components: 0</span>
+    <span id="sb-wires">wires: 0</span>
+    <span id="sb-selection"></span>
+  </footer>
+
+  <script src="ohl.js"></script>
+  <script src="api.js"></script>
+  <script src="model.js"></script>
+  <script src="netlist.js"></script>
+  <script src="fpga_panel.js"></script>
+  <script src="tsu_panel.js"></script>
+  <script src="fabric_panel.js"></script>
+  <script src="qpu_panel.js"></script>
+  <script src="editor.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="terminal.js"></script>
+  <script src="memoryview.js"></script>
+  <script src="os_disk.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

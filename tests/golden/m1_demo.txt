@@ -1,0 +1,15 @@
+OHL M1: NAND-only 8-bit ripple-carry adder
+components=143 wires=252
+A = 0x5A (01011010)
+B = 0x3C (00111100)
+SUM = 0x96 (10010110)
+C=0 Z=0
+A = 0xFF (11111111)
+B = 0x01 (00000001)
+SUM = 0x00 (00000000)
+C=1 Z=1
+A = 0x7F (01111111)
+B = 0x01 (00000001)
+SUM = 0x80 (10000000)
+C=0 Z=0
+cycles=3 components=143 wires=252

@@ -1,0 +1,1 @@
+{"xpu":"npu4","workload":"matmul4x4_int4","ok":true,"simulated_cycles":17,"load_cycles":8,"exec_cycles":1,"compute_cycles":4,"read_cycles":4,"macs":64,"mem_accesses":12,"memory_bytes":24,"macs_per_cycle":3.765,"estimated_energy_pj":65.0,"energy_pj_per_mac":1.015,"wall_ms":0.001,"note":"4-PE INT4 array, per-cycle C sim"}

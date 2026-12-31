@@ -1,0 +1,11 @@
+build/
+web/ohl.js
+web/ohl.wasm
+*.o
+*.out
+
+# build/runtime caches
+__pycache__/
+*.pyc
+.pytest_cache/
+basics-OS/vm

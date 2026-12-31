@@ -1,0 +1,9 @@
+OHL-16 Stage 2: compound ALU / register file / PC
+ALU16 hierarchy: 833 nested components
+ADD 1234, 5678 -> 68AC (Z=0 C=0 N=0)
+SUB 0010, 0003 -> 000D (Z=0 C=1 N=0)
+AND F0F0, 0FF0 -> 00F0 (Z=0 C=0 N=0)
+OR  F0F0, 0FF0 -> FFF0 (Z=0 C=0 N=1)
+XOR F0F0, 0FF0 -> FF00 (Z=0 C=0 N=1)
+PC increment: 0x0100 -> 0x0101
+REGFILE r2 -> port A: 0xCAFE

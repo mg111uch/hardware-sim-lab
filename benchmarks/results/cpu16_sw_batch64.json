@@ -1,0 +1,1 @@
+{"xpu":"cpu16_sw","workload":"matmul4x4_batch64","ok":true,"simulated_cycles":20504,"load_cycles":8,"exec_cycles":0,"compute_cycles":20480,"read_cycles":16,"macs":4096,"mem_accesses":1536,"memory_bytes":3072,"macs_per_cycle":0.200,"estimated_energy_pj":4218.9,"energy_pj_per_mac":1.030,"wall_ms":0.006,"note":"software reference loop; 5 instr/MAC model, pending LOAD_MEM"}

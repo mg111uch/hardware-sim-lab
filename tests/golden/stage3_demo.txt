@@ -1,0 +1,27 @@
+OS BOOTED!
+
+os> 
+Available commands:
+  HELP          Show commands
+  LS            List files
+  RUN filename  Execute program
+  CAT filename  Display file as hex
+  EXIT          Shutdown OS
+
+os> 
+[FS DIRECTORY - FILES ON DISK]:
+  - PROG (Block: 2, Size: 4 words)
+  - TXT (Block: 3, Size: 9 words)
+  - KERN (Block: 0, Size: 24 words)
+
+
+os> 
+[HEX DUMP: PROG]
+1005 9003 2000 0000 
+
+os> R0 = 15
+
+os> HI!
+
+os> Shutting down MCS...
+--- instructions=562 cycles=1688 halted=1 ---

@@ -1,0 +1,235 @@
+{
+  "schema": "ohl_tiny_transformer_hw_compare/1",
+  "note": "OHL activity measured by build/tiny_transformer_bench; energy/area use VSE DEFAULT 7nm model with DMA=HBM traffic and GEMM/tile+SRAM traffic as SRAM; VSE baseline from tiny_transformer_vse.py. Decode row includes one weight DMA load.",
+  "hardware": {
+    "prefill": {
+      "cycles": 9888,
+      "total_macs": 43264,
+      "memory_bytes": 28160,
+      "dma_bytes": 2816,
+      "sram_bytes": 25344,
+      "latency_us": 9.888,
+      "tokens_per_second": 809061.4886731392,
+      "energy_uj": 0.26955776,
+      "compute_energy_uj": 0.043264,
+      "memory_energy_uj": 0.22629376,
+      "area_mm2": 0.06676608,
+      "average_power_watts": 0.030599404323624593
+    },
+    "decode": {
+      "cycles": 2688,
+      "total_macs": 5632,
+      "memory_bytes": 13664,
+      "dma_bytes": 2816,
+      "sram_bytes": 10336,
+      "latency_us": 2.6879999999999997,
+      "tokens_per_second": 372023.8095238095,
+      "energy_uj": 0.23132544,
+      "compute_energy_uj": 0.005632,
+      "memory_energy_uj": 0.22569344,
+      "area_mm2": 0.06676608,
+      "average_power_watts": 0.08939687542857142
+    },
+    "decode_resident": {
+      "cycles": 2336,
+      "total_macs": 5632,
+      "memory_bytes": 10848,
+      "dma_bytes": 0,
+      "sram_bytes": 10336,
+      "latency_us": 2.3360000000000003,
+      "tokens_per_second": 428082.1917808219,
+      "energy_uj": 0.00604544,
+      "compute_energy_uj": 0.005632,
+      "memory_energy_uj": 0.00041344,
+      "area_mm2": 0.06676608,
+      "average_power_watts": 0.005926249205479452
+    }
+  },
+  "vse": {
+    "prefill": {
+      "cycles": 11840,
+      "total_macs": 45568,
+      "memory_bytes": 13568,
+      "energy_uj": 0.29134848,
+      "compute_energy_uj": 0.045568,
+      "memory_energy_uj": 0.24578048,
+      "area_mm2": 0.06676608,
+      "tokens_per_second": 675675.6756756756
+    },
+    "decode": {
+      "cycles": 2096,
+      "total_macs": 5632,
+      "memory_bytes": 7008,
+      "energy_uj": 0.12341504,
+      "compute_energy_uj": 0.005632,
+      "memory_energy_uj": 0.11778304,
+      "area_mm2": 0.06676608,
+      "tokens_per_second": 477099.2366412214
+    },
+    "decode_resident": {
+      "cycles": 2096,
+      "total_macs": 5632,
+      "memory_bytes": 7008,
+      "energy_uj": 0.12341504,
+      "compute_energy_uj": 0.005632,
+      "memory_energy_uj": 0.11778304,
+      "area_mm2": 0.06676608,
+      "tokens_per_second": 477099.2366412214
+    }
+  },
+  "calibration_factors": {
+    "prefill": {
+      "cycles_factor": 0.8351,
+      "memory_factor": 2.0755,
+      "energy_factor": 0.9252,
+      "area_factor": 1.0,
+      "macs_factor": 0.9494
+    },
+    "decode": {
+      "cycles_factor": 1.2824,
+      "memory_factor": 1.9498,
+      "energy_factor": 1.8744,
+      "area_factor": 1.0,
+      "macs_factor": 1.0
+    },
+    "decode_resident": {
+      "cycles_factor": 1.1145,
+      "memory_factor": 1.5479,
+      "energy_factor": 0.049,
+      "area_factor": 1.0,
+      "macs_factor": 1.0
+    }
+  },
+  "gpu4_comparator": [
+    {
+      "mode": "gemm_only",
+      "lanes": 4,
+      "thread_blocks": 1,
+      "ok": true,
+      "checksum": 2391892050,
+      "cycles": 8896,
+      "cycles_vs_npu_gemm": 0.9329,
+      "gemm_macs": 40960,
+      "gemm_words": 7424,
+      "memory_bytes": 14848,
+      "words_vs_npu_gemm": 1.0741,
+      "energy_uj": 0.04155392,
+      "area_mm2": 0.07921536
+    },
+    {
+      "mode": "gemm_only",
+      "lanes": 4,
+      "thread_blocks": 4,
+      "ok": true,
+      "checksum": 2391892050,
+      "cycles": 8896,
+      "cycles_vs_npu_gemm": 0.9329,
+      "gemm_macs": 40960,
+      "gemm_words": 7424,
+      "memory_bytes": 14848,
+      "words_vs_npu_gemm": 1.0741,
+      "energy_uj": 0.04155392,
+      "area_mm2": 0.07921536
+    },
+    {
+      "mode": "gemm_only",
+      "lanes": 8,
+      "thread_blocks": 1,
+      "ok": true,
+      "checksum": 2391892050,
+      "cycles": 7328,
+      "cycles_vs_npu_gemm": 0.7685,
+      "gemm_macs": 40960,
+      "gemm_words": 7424,
+      "memory_bytes": 14848,
+      "words_vs_npu_gemm": 1.0741,
+      "energy_uj": 0.04155392,
+      "area_mm2": 0.09841536000000001
+    },
+    {
+      "mode": "gemm_only",
+      "lanes": 8,
+      "thread_blocks": 4,
+      "ok": true,
+      "checksum": 2391892050,
+      "cycles": 7328,
+      "cycles_vs_npu_gemm": 0.7685,
+      "gemm_macs": 40960,
+      "gemm_words": 7424,
+      "memory_bytes": 14848,
+      "words_vs_npu_gemm": 1.0741,
+      "energy_uj": 0.04155392,
+      "area_mm2": 0.09841536000000001
+    }
+  ],
+  "gpu4_full_engine": [
+    {
+      "lanes": 4,
+      "thread_blocks": 1,
+      "ok": true,
+      "checksum": 3233332867,
+      "prefill_cycles": 8992,
+      "prefill_cycles_vs_npu": 0.9094,
+      "prefill_memory_bytes": 29184,
+      "prefill_energy_uj": 0.26959872,
+      "prefill_tokens_per_second": 889679.7153024911,
+      "prefill_area_mm2": 0.08116607999999999,
+      "decode_token_cycles": 2280,
+      "decode_token_cycles_vs_npu": 0.976,
+      "decode_cycles": 2632,
+      "decode_memory_bytes": 13472,
+      "decode_energy_uj": 0.23185024
+    },
+    {
+      "lanes": 4,
+      "thread_blocks": 4,
+      "ok": true,
+      "checksum": 3233332867,
+      "prefill_cycles": 8992,
+      "prefill_cycles_vs_npu": 0.9094,
+      "prefill_memory_bytes": 29184,
+      "prefill_energy_uj": 0.26959872,
+      "prefill_tokens_per_second": 889679.7153024911,
+      "prefill_area_mm2": 0.08116607999999999,
+      "decode_token_cycles": 2280,
+      "decode_token_cycles_vs_npu": 0.976,
+      "decode_cycles": 2632,
+      "decode_memory_bytes": 13472,
+      "decode_energy_uj": 0.23185024
+    },
+    {
+      "lanes": 8,
+      "thread_blocks": 1,
+      "ok": true,
+      "checksum": 3233332867,
+      "prefill_cycles": 8704,
+      "prefill_cycles_vs_npu": 0.8803,
+      "prefill_memory_bytes": 29184,
+      "prefill_energy_uj": 0.26959872,
+      "prefill_tokens_per_second": 919117.6470588235,
+      "prefill_area_mm2": 0.10036607999999998,
+      "decode_token_cycles": 2280,
+      "decode_token_cycles_vs_npu": 0.976,
+      "decode_cycles": 2632,
+      "decode_memory_bytes": 13472,
+      "decode_energy_uj": 0.23185024
+    },
+    {
+      "lanes": 8,
+      "thread_blocks": 4,
+      "ok": true,
+      "checksum": 3233332867,
+      "prefill_cycles": 8704,
+      "prefill_cycles_vs_npu": 0.8803,
+      "prefill_memory_bytes": 29184,
+      "prefill_energy_uj": 0.26959872,
+      "prefill_tokens_per_second": 919117.6470588235,
+      "prefill_area_mm2": 0.10036607999999998,
+      "decode_token_cycles": 2280,
+      "decode_token_cycles_vs_npu": 0.976,
+      "decode_cycles": 2632,
+      "decode_memory_bytes": 13472,
+      "decode_energy_uj": 0.23185024
+    }
+  ]
+}
